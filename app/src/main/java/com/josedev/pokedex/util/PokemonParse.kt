@@ -1,11 +1,33 @@
 package com.josedev.pokedex.util
 
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.toLowerCase
-import com.josedev.pokedex.data.remote.responses.Type
 import com.josedev.pokedex.data.remote.responses.Stat
-import com.josedev.pokedex.ui.theme.*
-import java.util.*
+import com.josedev.pokedex.data.remote.responses.Type
+import com.josedev.pokedex.ui.theme.AtkColor
+import com.josedev.pokedex.ui.theme.DefColor
+import com.josedev.pokedex.ui.theme.HPColor
+import com.josedev.pokedex.ui.theme.SpAtkColor
+import com.josedev.pokedex.ui.theme.SpDefColor
+import com.josedev.pokedex.ui.theme.SpdColor
+import com.josedev.pokedex.ui.theme.TypeBug
+import com.josedev.pokedex.ui.theme.TypeDark
+import com.josedev.pokedex.ui.theme.TypeDragon
+import com.josedev.pokedex.ui.theme.TypeElectric
+import com.josedev.pokedex.ui.theme.TypeFairy
+import com.josedev.pokedex.ui.theme.TypeFighting
+import com.josedev.pokedex.ui.theme.TypeFire
+import com.josedev.pokedex.ui.theme.TypeFlying
+import com.josedev.pokedex.ui.theme.TypeGhost
+import com.josedev.pokedex.ui.theme.TypeGrass
+import com.josedev.pokedex.ui.theme.TypeGround
+import com.josedev.pokedex.ui.theme.TypeIce
+import com.josedev.pokedex.ui.theme.TypeNormal
+import com.josedev.pokedex.ui.theme.TypePoison
+import com.josedev.pokedex.ui.theme.TypePsychic
+import com.josedev.pokedex.ui.theme.TypeRock
+import com.josedev.pokedex.ui.theme.TypeSteel
+import com.josedev.pokedex.ui.theme.TypeWater
+import java.util.Locale
 
 fun parseTypeToColor(type: Type): Color {
     return when(type.type.name.toLowerCase(Locale.ROOT)) {

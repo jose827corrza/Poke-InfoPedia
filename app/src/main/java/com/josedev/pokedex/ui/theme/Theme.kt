@@ -6,7 +6,6 @@ import androidx.compose.material.darkColors
 import androidx.compose.material.lightColors
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Color.Companion.White
 
 private val DarkColorPalette = darkColors(
     primary = Color.Yellow,
@@ -20,7 +19,7 @@ private val LightColorPalette = lightColors(
     primary = Color.Blue,
     background = LightBlue,
     onBackground = Color.Black,
-    surface = Color.White,
+    surface = Color.Gray,
     onSurface = Color.Black
 )
 
