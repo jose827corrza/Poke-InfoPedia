@@ -21,12 +21,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.CircularProgressIndicator
-import androidx.compose.material.Icon
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Icon
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -63,7 +64,6 @@ import kotlin.math.round
 
 @Composable
 fun PokemonDetailScreen(
-    dominantColor: Color,
     pokemonName: String,
     navController: NavController,
     topPadding: Dp = 20.dp,
@@ -76,11 +76,11 @@ fun PokemonDetailScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(dominantColor)
+            .background(Color.Gray) // TODO update to change according to Pokemon type
             .padding(bottom = 16.dp)
     )
     {
-        PokemonDetailtopSection(
+        PokemonDetailTopSection(
             navController = navController,
             modifier = Modifier
                 .fillMaxWidth()
@@ -99,7 +99,7 @@ fun PokemonDetailScreen(
                 )
                 .shadow(10.dp, RoundedCornerShape(10.dp))
                 .clip(RoundedCornerShape(10.dp))
-                .background(MaterialTheme.colors.surface)
+                .background(MaterialTheme.colorScheme.surface)
                 .padding(16.dp)
                 .align(Alignment.BottomCenter),
             loadingModifier = Modifier
@@ -130,7 +130,7 @@ fun PokemonDetailScreen(
 
 
 @Composable
-fun PokemonDetailtopSection(
+fun PokemonDetailTopSection(
     navController: NavController,
     modifier: Modifier = Modifier
 ) {
@@ -147,7 +147,7 @@ fun PokemonDetailtopSection(
             )
     ) {
         Icon(
-            imageVector = Icons.Default.ArrowBack,
+            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
             contentDescription = null,
             tint = Color.White,
             modifier = Modifier
@@ -182,7 +182,7 @@ fun PokemonDetailStateWrapper(
         }
         is ResourceClass.Loading -> {
             CircularProgressIndicator(
-                color = MaterialTheme.colors.primary,
+                color = MaterialTheme.colorScheme.primary,
                 modifier = loadingModifier
             )
         }
@@ -212,7 +212,7 @@ fun PokemonDetailSection(
             fontWeight = FontWeight.Bold,
             fontSize = 30.sp,
             textAlign = TextAlign.Center,
-            color = MaterialTheme.colors.onSurface
+            color = MaterialTheme.colorScheme.onSurface
         )
         PokemonTypeSection(types = pokemonInfo.types)
         PokemonDetailDataSection(
@@ -301,9 +301,9 @@ fun PokemonDetailDataItem(
         verticalArrangement = Arrangement.Center,
         modifier = modifier
     ) {
-        Icon(painter = dataIcon, contentDescription = null, tint = MaterialTheme.colors.onSurface)
+        Icon(painter = dataIcon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
         Spacer(modifier = Modifier.height(8.dp))
-        Text(text = "$dataValue$dataUnit", color = MaterialTheme.colors.onSurface)
+        Text(text = "$dataValue$dataUnit", color = MaterialTheme.colorScheme.onSurface)
     }
 }
 
@@ -380,7 +380,7 @@ fun PokemonBaseStats(
         Text(
             text = "Estadisticas Basicas:",
             fontSize = 20.sp,
-            color = MaterialTheme.colors.onSurface
+            color = MaterialTheme.colorScheme.onSurface
         )
         Spacer(modifier = Modifier.height(4.dp))
 
